@@ -10,10 +10,36 @@
   "orientation": "portrait",
   "icons": [
     {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Log Water (+500 ml)",
+      "short_name": "+500 ml Water",
+      "url": "./?action=water500",
+      "icons": [{ "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "Draw Crystal",
+      "short_name": "Fortune Jar",
+      "url": "./?action=crystal",
+      "icons": [{ "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "New Journal Entry",
+      "short_name": "Journal",
+      "url": "./?action=journal",
+      "icons": [{ "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }]
     }
   ]
 }
