@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lifevault-v1';
+const CACHE_NAME = 'lifevault-v2';
 const ASSETS = [
   './',
   './index.html',

@@ -1,6 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="112" fill="#09090b" />
   <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#27272a" stroke-width="6" />
-  <polygon points="256,104 376,256 256,408 136,256" fill="none" stroke="#fafafa" stroke-width="24" stroke-linejoin="round" />
-  <circle cx="256" cy="256" r="34" fill="#fafafa" />
+  
+  <rect x="128" y="116" width="212" height="280" rx="24" fill="none" stroke="#fafafa" stroke-width="20" />
+  
+  <line x1="172" y1="116" x2="172" y2="396" stroke="#fafafa" stroke-width="16" />
+  
+  <line x1="208" y1="196" x2="298" y2="196" stroke="#fafafa" stroke-width="16" stroke-linecap="round" />
+  <line x1="208" y1="248" x2="298" y2="248" stroke="#71717a" stroke-width="16" stroke-linecap="round" />
+  <line x1="208" y1="300" x2="268" y2="300" stroke="#71717a" stroke-width="16" stroke-linecap="round" />
+  
+  <g transform="translate(384, 256) rotate(12)">
+    <rect x="-14" y="-110" width="28" height="184" rx="10" fill="#fafafa" />
+    <polygon points="-14,74 14,74 0,114" fill="#71717a" />
+  </g>
 </svg>
