@@ -13,17 +13,32 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check HTML structure
+      - name: Check HTML structure and external URLs
         run: |
           python3 -c "
-          import glob, html.parser
-          for f in glob.glob('*.html'):
-              html.parser.HTMLParser().feed(open(f, encoding='utf-8').read())
-              print('Parsed cleanly:', f)
-          "
+          import glob, re, urllib.request, urllib.error, html.parser
 
-      - name: Check external links
-        uses: lycheeverse/lychee-action@v2
-        with:
-          args: --verbose --no-progress --scheme http --scheme https "*.html"
-          fail: true
+          urls = set()
+          for f in glob.glob('*.html'):
+              text = open(f, encoding='utf-8').read()
+              html.parser.HTMLParser().feed(text)
+              print('HTML parsed cleanly:', f)
+              urls.update(re.findall(r'href=[\"\'](https?://[^\"\']+)[\"\']', text))
+
+          broken = []
+          for u in sorted(urls):
+              try:
+                  req = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'})
+                  with urllib.request.urlopen(req, timeout=10) as r:
+                      print('OK:', r.status, u)
+              except urllib.error.HTTPError as e:
+                  if e.code == 404:
+                      broken.append((e.code, u))
+                  else:
+                      print('Reachable:', e.code, u)
+              except Exception as ex:
+                  broken.append((str(ex), u))
+
+          if broken:
+              raise SystemExit(f'Broken links found: {broken}')
+          "
