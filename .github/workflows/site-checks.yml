@@ -18,6 +18,7 @@ jobs:
           python3 -c "
           import glob, re, urllib.request, urllib.error, html.parser
 
+          skip = {'https://fonts.googleapis.com', 'https://fonts.gstatic.com'}
           urls = set()
           for f in glob.glob('*.html'):
               text = open(f, encoding='utf-8').read()
@@ -27,6 +28,9 @@ jobs:
 
           broken = []
           for u in sorted(urls):
+              if u.rstrip('/') in skip:
+                  print('Skipped preconnect:', u)
+                  continue
               try:
                   req = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'})
                   with urllib.request.urlopen(req, timeout=10) as r:
