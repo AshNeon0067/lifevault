@@ -2,8 +2,7 @@
 
 A privacy-first, offline-capable Progressive Web App (PWA) for personal daily tracking, habits, hydration, journaling, and personal finance management.
 
-**Live App:** [dingdong0001.github.io/lifevault](https://dingdong0001.github.io/lifevault/)
-
+**Live App:** https://ashishmhaskar34.github.io/lifevault/
 ---
 
 ## Key Features
